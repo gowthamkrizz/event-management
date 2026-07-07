@@ -13,31 +13,66 @@
   <link rel="stylesheet" href="css/styles.css">
   
   <style>
-    /* Animated Background (Reused from Login) */
+    /* Animated Background with Images */
     body {
       margin: 0;
       min-height: 100vh;
       display: flex;
       flex-direction: column;
-      background: linear-gradient(-45deg, var(--bg-light), var(--accent), #fff, #ffe5d4);
-      background-size: 400% 400%;
-      animation: gradientBG 15s ease infinite;
+      background: 
+        linear-gradient(135deg, rgba(255, 107, 0, 0.15) 0%, rgba(255, 140, 66, 0.10) 50%, rgba(255, 255, 255, 0.85) 100%),
+        url('./images/gallery-2.webp') center/cover fixed,
+        url('./images/gallery-3.webp') center/cover fixed;
+      background-blend-mode: overlay, normal, normal;
+      background-size: cover, cover, cover;
+      overflow-x: hidden;
+      animation: subtleZoom 20s ease-in-out infinite alternate;
     }
-    @keyframes gradientBG {
-      0% { background-position: 0% 50%; }
-      50% { background-position: 100% 50%; }
-      100% { background-position: 0% 50%; }
+
+    @keyframes subtleZoom {
+      0% { background-size: cover, 100% 100%, 100% 100%; }
+      100% { background-size: cover, 110% 110%, 110% 110%; }
+    }
+
+    /* Overlay for better readability */
+    body::before {
+      content: '';
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: rgba(255, 255, 255, 0.3);
+      backdrop-filter: blur(2px);
+      -webkit-backdrop-filter: blur(2px);
+      z-index: 0;
     }
 
     .shape {
-      position: absolute;
+      position: fixed;
       border-radius: 50%;
-      filter: blur(60px);
+      filter: blur(80px);
       z-index: 0;
       animation: float 10s ease-in-out infinite;
+      pointer-events: none;
+      opacity: 0.4;
     }
-    .s1 { top: -10%; left: -10%; width: 400px; height: 400px; background: rgba(255, 107, 0, 0.3); animation-delay: 0s; }
-    .s2 { bottom: -10%; right: -10%; width: 500px; height: 500px; background: rgba(255, 140, 66, 0.2); animation-delay: -5s; }
+    .s1 { 
+      top: -10%; 
+      left: -10%; 
+      width: min(500px, 70vw); 
+      height: min(500px, 70vw); 
+      background: rgba(255, 107, 0, 0.25); 
+      animation-delay: 0s; 
+    }
+    .s2 { 
+      bottom: -10%; 
+      right: -10%; 
+      width: min(600px, 80vw); 
+      height: min(600px, 80vw); 
+      background: rgba(255, 140, 66, 0.2); 
+      animation-delay: -5s; 
+    }
     @keyframes float {
       0%, 100% { transform: translateY(0) scale(1); }
       50% { transform: translateY(-30px) scale(1.05); }
@@ -54,43 +89,61 @@
       margin-top: 60px;
     }
 
-    /* Glass Card */
+    /* Glass Card - enhanced for readability */
     .auth-glass {
-      background: rgba(255, 255, 255, 0.7);
-      backdrop-filter: blur(20px);
-      -webkit-backdrop-filter: blur(20px);
-      border: 1px solid rgba(255, 255, 255, 0.5);
+      background: rgba(255, 255, 255, 0.78);
+      backdrop-filter: blur(25px);
+      -webkit-backdrop-filter: blur(25px);
+      border: 1px solid rgba(255, 255, 255, 0.6);
       border-radius: var(--radius-lg);
       padding: 40px;
       width: 100%;
       max-width: 550px;
-      box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.1);
+      box-shadow: 0 30px 60px -15px rgba(0, 0, 0, 0.25);
       overflow: hidden;
+      position: relative;
+    }
+
+    /* Decorative glow on glass */
+    .auth-glass::before {
+      content: '';
+      position: absolute;
+      top: -50%;
+      left: -50%;
+      width: 200%;
+      height: 200%;
+      background: radial-gradient(circle at 30% 20%, rgba(255, 107, 0, 0.05), transparent 60%);
+      pointer-events: none;
     }
 
     .auth-header {
       text-align: center;
       margin-bottom: 30px;
+      position: relative;
+      z-index: 1;
     }
 
-    /* Multi-step Container */
-    .form-steps {
-      display: flex;
-      width: 200%;
-      transition: transform 0.4s ease-in-out;
+    .auth-header .title {
+      font-size: 2rem;
+      margin-bottom: 8px;
+      background: linear-gradient(135deg, var(--text-dark), var(--primary));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
     }
-    .step {
-      width: 50%;
-      flex-shrink: 0;
-      padding: 0 5px; /* prevent box-shadow clipping */
+
+    .auth-header .text-light {
+      color: #666;
+      -webkit-text-fill-color: #666;
+    }
+
+    /* Form */
+    form {
+      position: relative;
+      z-index: 1;
     }
 
     /* Inputs */
-    .input-row {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 16px;
-    }
     .input-group {
       margin-bottom: 20px;
       position: relative;
@@ -122,10 +175,11 @@
       outline: none;
       background: rgba(255,255,255,0.9);
       transition: var(--transition);
+      box-sizing: border-box;
     }
     .input-wrapper input:focus {
       border-color: var(--primary);
-      box-shadow: 0 0 0 4px var(--accent);
+      box-shadow: 0 0 0 4px rgba(255, 107, 0, 0.15);
     }
     
     .error-msg {
@@ -133,41 +187,6 @@
       font-size: 0.75rem;
       margin-top: 4px;
       display: none;
-    }
-
-    /* Profile Upload */
-    .upload-box {
-      border: 2px dashed rgba(0,0,0,0.1);
-      border-radius: var(--radius-md);
-      padding: 20px;
-      text-align: center;
-      cursor: pointer;
-      background: rgba(255,255,255,0.5);
-      transition: var(--transition);
-    }
-    .upload-box:hover {
-      border-color: var(--primary);
-      background: var(--accent);
-    }
-
-    /* Password Strength */
-    .strength-meter {
-      height: 4px;
-      background: #eee;
-      border-radius: 2px;
-      margin-top: 8px;
-      overflow: hidden;
-    }
-    .strength-bar {
-      height: 100%;
-      width: 0%;
-      transition: 0.3s;
-    }
-    .strength-text {
-      font-size: 0.75rem;
-      text-align: right;
-      margin-top: 4px;
-      color: #666;
     }
 
     /* Buttons */
@@ -179,6 +198,8 @@
       align-items: center;
       gap: 10px;
       font-size: 1rem;
+      position: relative;
+      z-index: 1;
     }
 
     .social-btns {
@@ -188,7 +209,7 @@
     }
     .social-btn {
       flex: 1;
-      padding: 10px;
+      padding: 12px;
       border: 1px solid #ddd;
       background: white;
       border-radius: var(--radius-md);
@@ -196,30 +217,18 @@
       align-items: center;
       justify-content: center;
       cursor: pointer;
-      transition: var(--transition);
+      transition: all 0.3s ease;
+      font-size: 1.25rem;
+      gap: 8px;
     }
-    .social-btn:hover { background: #f9f9f9; }
-
-    /* OTP UI */
-    .otp-inputs {
-      display: flex;
-      justify-content: center;
-      gap: 12px;
-      margin-bottom: 24px;
+    .social-btn:hover {
+      background: #f5f5f5;
+      border-color: #ccc;
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px rgba(0,0,0,0.08);
     }
-    .otp-inputs input {
-      width: 50px;
-      height: 50px;
-      text-align: center;
-      font-size: 1.5rem;
-      font-weight: 700;
-      border: 1px solid #ddd;
-      border-radius: var(--radius-md);
-      outline: none;
-    }
-    .otp-inputs input:focus {
-      border-color: var(--primary);
-      box-shadow: 0 0 0 4px var(--accent);
+    .social-btn:active {
+      transform: translateY(0);
     }
 
     /* Loading Spinner */
@@ -235,6 +244,46 @@
     @keyframes spin { to { transform: rotate(360deg); } }
     .btn.loading .spinner { display: block; }
     .btn.loading span { display: none; }
+
+    /* Back to Home button */
+    .back-home-btn {
+      width: 100%;
+      border: 1px solid var(--border);
+      color: var(--text-dark);
+      text-decoration: none;
+      padding: 12px;
+      display: inline-block;
+      box-sizing: border-box;
+      border-radius: 8px;
+      text-align: center;
+      transition: all 0.3s ease;
+      position: relative;
+      z-index: 1;
+      background: rgba(255,255,255,0.5);
+    }
+    .back-home-btn:hover {
+      background: rgba(255,255,255,0.9);
+      border-color: var(--primary);
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+    }
+
+    /* Responsive */
+    @media (max-width: 576px) {
+      .auth-glass {
+        padding: 28px 20px;
+      }
+      .auth-header .title {
+        font-size: 1.6rem;
+      }
+      .social-btns {
+        gap: 8px;
+      }
+      .social-btn {
+        padding: 10px;
+        font-size: 1rem;
+      }
+    }
   </style>
 </head>
 <body>
@@ -243,9 +292,9 @@
   <nav class="navbar scrolled">
     <div class="container nav-container">
       <a href="index.html" class="logo logo-brand-orange">
-            <img src="stackly%20logo.webp" alt="Stackly" style="height: 40px; object-fit: contain;">
+        <img src="stackly%20logo.webp" alt="Stackly" style="height: 40px; object-fit: contain;">
       </a>
-                  <ul class="nav-links">
+      <ul class="nav-links">
         <li class="nav-item"><a href="index.html" class="nav-link">Home</a></li>
         <li class="nav-item"><a href="about.html" class="nav-link">About</a></li>
         <li class="nav-item"><a href="services.html" class="nav-link">Services</a></li>
@@ -270,7 +319,7 @@
   <div class="auth-container">
     <div class="auth-glass gs-reveal">
       <div class="auth-header">
-        <h2 class="title" style="font-size: 2rem; margin-bottom: 8px;">Create Account</h2>
+        <h2 class="title">Create Account</h2>
         <p class="text-light">Join the most exclusive event community.</p>
       </div>
 
@@ -325,19 +374,29 @@
           <div class="spinner"></div>
         </button>
         
-        <div style="text-align: center; margin: 20px 0; color: #999; font-size: 0.875rem;">OR SIGN UP WITH</div>
+        <div style="text-align: center; margin: 20px 0; color: #999; font-size: 0.875rem; position: relative; z-index: 1;">OR SIGN UP WITH</div>
 
+        <!-- Social Buttons - All redirect to 404.html -->
         <div class="social-btns">
-          <div class="social-btn"><i class="ph-fill ph-google-logo" style="color: #DB4437; font-size: 1.25rem;"></i></div>
-          <div class="social-btn"><i class="ph-fill ph-apple-logo" style="color: #000; font-size: 1.25rem;"></i></div>
-          <div class="social-btn"><i class="ph-fill ph-facebook-logo" style="color: #4267B2; font-size: 1.25rem;"></i></div>
+          <button type="button" class="social-btn" id="googleBtn">
+            <i class="ph-fill ph-google-logo" style="color: #DB4437; font-size: 1.25rem;"></i>
+            <span style="font-size: 0.75rem; font-weight: 500;">Google</span>
+          </button>
+          <button type="button" class="social-btn" id="appleBtn">
+            <i class="ph-fill ph-apple-logo" style="color: #000; font-size: 1.25rem;"></i>
+            <span style="font-size: 0.75rem; font-weight: 500;">Apple</span>
+          </button>
+          <button type="button" class="social-btn" id="facebookBtn">
+            <i class="ph-fill ph-facebook-logo" style="color: #4267B2; font-size: 1.25rem;"></i>
+            <span style="font-size: 0.75rem; font-weight: 500;">Facebook</span>
+          </button>
         </div>
 
-        <div style="text-align: center; margin-top: 24px; font-size: 0.875rem;">
+        <div style="text-align: center; margin-top: 24px; font-size: 0.875rem; position: relative; z-index: 1;">
           Already have an account? <a href="login.html" class="text-orange" style="font-weight: 600; text-decoration: none;">Sign In</a>
         </div>
-              <div style="margin-top: 16px; text-align: center;">
-          <a href="index.html" class="btn btn-outline" style="width: 100%; border: 1px solid var(--border); color: var(--text-dark); text-decoration: none; padding: 12px; display: inline-block; box-sizing: border-box; border-radius: 8px;">
+        <div style="margin-top: 16px; text-align: center;">
+          <a href="index.html" class="back-home-btn">
             <i class="ph ph-arrow-left"></i> Back to Home
           </a>
         </div>
@@ -357,6 +416,19 @@
     const passwordInput = document.getElementById('password');
     const confirmPasswordInput = document.getElementById('confirmPassword');
     const submitBtn = document.getElementById('submitBtn');
+
+    // Social Buttons - redirect to 404.html
+    document.getElementById('googleBtn').addEventListener('click', function() {
+      window.location.href = '404.html';
+    });
+
+    document.getElementById('appleBtn').addEventListener('click', function() {
+      window.location.href = '404.html';
+    });
+
+    document.getElementById('facebookBtn').addEventListener('click', function() {
+      window.location.href = '404.html';
+    });
 
     form.addEventListener('submit', (e) => {
       e.preventDefault();
@@ -418,8 +490,3 @@
   </script>
 </body>
 </html>
-
-
-
-
-

@@ -13,34 +13,67 @@
   <link rel="stylesheet" href="css/styles.css">
   
   <style>
-    /* Animated Background */
+    /* Animated Background with Images */
     body {
       margin: 0;
       min-height: 100vh;
       display: flex;
       flex-direction: column;
-      background: linear-gradient(-45deg, var(--bg-light), var(--accent), #fff, #ffe5d4);
-      background-size: 400% 400%;
-      animation: gradientBG 15s ease infinite;
-      overflow-x: hidden; /* Prevent horizontal scroll from shapes */
-    }
-    @keyframes gradientBG {
-      0% { background-position: 0% 50%; }
-      50% { background-position: 100% 50%; }
-      100% { background-position: 0% 50%; }
+      background: 
+        linear-gradient(135deg, rgba(255, 107, 0, 0.15) 0%, rgba(255, 140, 66, 0.10) 50%, rgba(255, 255, 255, 0.85) 100%),
+        url('./images/gallery-2.webp') center/cover fixed,
+        url('./images/gallery-3.webp') center/cover fixed;
+      background-blend-mode: overlay, normal, normal;
+      background-size: cover, cover, cover;
+      overflow-x: hidden;
+      animation: subtleZoom 20s ease-in-out infinite alternate;
     }
 
-    /* Floating Shapes */
+    @keyframes subtleZoom {
+      0% { background-size: cover, 100% 100%, 100% 100%; }
+      100% { background-size: cover, 110% 110%, 110% 110%; }
+    }
+
+    /* Overlay for better readability */
+    body::before {
+      content: '';
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: rgba(255, 255, 255, 0.3);
+      backdrop-filter: blur(2px);
+      -webkit-backdrop-filter: blur(2px);
+      z-index: 0;
+    }
+
+    /* Floating Shapes - adjusted for image background */
     .shape {
-      position: fixed; /* fixed so shapes don't affect document flow */
+      position: fixed;
       border-radius: 50%;
-      filter: blur(60px);
+      filter: blur(80px);
       z-index: 0;
       animation: float 10s ease-in-out infinite;
       pointer-events: none;
+      opacity: 0.4;
     }
-    .s1 { top: -10%; left: -10%; width: min(400px, 70vw); height: min(400px, 70vw); background: rgba(255, 107, 0, 0.3); animation-delay: 0s; }
-    .s2 { bottom: -10%; right: -10%; width: min(500px, 80vw); height: min(500px, 80vw); background: rgba(255, 140, 66, 0.2); animation-delay: -5s; }
+    .s1 { 
+      top: -10%; 
+      left: -10%; 
+      width: min(500px, 70vw); 
+      height: min(500px, 70vw); 
+      background: rgba(255, 107, 0, 0.25); 
+      animation-delay: 0s; 
+    }
+    .s2 { 
+      bottom: -10%; 
+      right: -10%; 
+      width: min(600px, 80vw); 
+      height: min(600px, 80vw); 
+      background: rgba(255, 140, 66, 0.2); 
+      animation-delay: -5s; 
+    }
 
     @keyframes float {
       0%, 100% { transform: translateY(0) scale(1); }
@@ -55,30 +88,61 @@
       padding: 40px 20px;
       position: relative;
       z-index: 10;
-      margin-top: 60px; /* offset for navbar */
+      margin-top: 60px;
     }
 
-    /* Glass Card */
+    /* Glass Card - enhanced for readability */
     .auth-glass {
-      background: rgba(255, 255, 255, 0.7);
-      backdrop-filter: blur(20px);
-      -webkit-backdrop-filter: blur(20px);
-      border: 1px solid rgba(255, 255, 255, 0.5);
+      background: rgba(255, 255, 255, 0.78);
+      backdrop-filter: blur(25px);
+      -webkit-backdrop-filter: blur(25px);
+      border: 1px solid rgba(255, 255, 255, 0.6);
       border-radius: var(--radius-lg);
       padding: 40px;
       width: 100%;
       max-width: 450px;
-      box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.1);
+      box-shadow: 0 30px 60px -15px rgba(0, 0, 0, 0.25);
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* Decorative glow on glass */
+    .auth-glass::before {
+      content: '';
+      position: absolute;
+      top: -50%;
+      left: -50%;
+      width: 200%;
+      height: 200%;
+      background: radial-gradient(circle at 30% 20%, rgba(255, 107, 0, 0.05), transparent 60%);
+      pointer-events: none;
     }
 
     .auth-header {
       text-align: center;
       margin-bottom: 30px;
+      position: relative;
+      z-index: 1;
+    }
+    
+    .auth-header .title {
+      font-size: 2rem;
+      margin-bottom: 8px;
+      background: linear-gradient(135deg, var(--text-dark), var(--primary));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .auth-header .text-light {
+      color: #666;
+      -webkit-text-fill-color: #666;
     }
     
     .input-group {
       margin-bottom: 20px;
       position: relative;
+      z-index: 1;
     }
     .input-group label {
       display: block;
@@ -106,11 +170,11 @@
       outline: none;
       background: rgba(255,255,255,0.9);
       transition: var(--transition);
-      box-sizing: border-box; /* Prevent overflow from padding + 100% width */
+      box-sizing: border-box;
     }
     .input-wrapper input:focus {
       border-color: var(--primary);
-      box-shadow: 0 0 0 4px var(--accent);
+      box-shadow: 0 0 0 4px rgba(255, 107, 0, 0.15);
     }
     
     .error-msg {
@@ -126,6 +190,8 @@
       align-items: center;
       margin-bottom: 24px;
       font-size: 0.875rem;
+      position: relative;
+      z-index: 1;
     }
     
     .auth-btn {
@@ -136,6 +202,8 @@
       align-items: center;
       gap: 10px;
       font-size: 1rem;
+      position: relative;
+      z-index: 1;
     }
 
     .google-btn {
@@ -143,15 +211,22 @@
       color: var(--text-dark);
       border: 1px solid #ddd;
       margin-top: 16px;
+      cursor: pointer;
+      transition: all 0.3s ease;
     }
     .google-btn:hover {
-      background: #f9f9f9;
+      background: #f5f5f5;
+      border-color: #ccc;
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px rgba(0,0,0,0.08);
     }
 
     .auth-footer {
       text-align: center;
       margin-top: 24px;
       font-size: 0.875rem;
+      position: relative;
+      z-index: 1;
     }
 
     /* Loading Spinner */
@@ -169,6 +244,39 @@
     }
     .btn.loading .spinner { display: block; }
     .btn.loading span { display: none; }
+
+    /* Back to Home button */
+    .back-home-btn {
+      width: 100%;
+      border: 1px solid var(--border);
+      color: var(--text-dark);
+      text-decoration: none;
+      padding: 12px;
+      display: inline-block;
+      box-sizing: border-box;
+      border-radius: 8px;
+      text-align: center;
+      transition: all 0.3s ease;
+      position: relative;
+      z-index: 1;
+      background: rgba(255,255,255,0.5);
+    }
+    .back-home-btn:hover {
+      background: rgba(255,255,255,0.9);
+      border-color: var(--primary);
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+    }
+
+    /* Responsive */
+    @media (max-width: 576px) {
+      .auth-glass {
+        padding: 28px 20px;
+      }
+      .auth-header .title {
+        font-size: 1.6rem;
+      }
+    }
   </style>
 </head>
 <body>
@@ -177,9 +285,9 @@
   <nav class="navbar scrolled">
     <div class="container nav-container">
       <a href="index.html" class="logo logo-brand-orange">
-            <img src="stackly%20logo.webp" alt="Stackly" style="height: 40px; object-fit: contain;">
+        <img src="stackly%20logo.webp" alt="Stackly" style="height: 40px; object-fit: contain;">
       </a>
-                  <ul class="nav-links">
+      <ul class="nav-links">
         <li class="nav-item"><a href="index.html" class="nav-link">Home</a></li>
         <li class="nav-item"><a href="about.html" class="nav-link">About</a></li>
         <li class="nav-item"><a href="services.html" class="nav-link">Services</a></li>
@@ -204,7 +312,7 @@
   <div class="auth-container">
     <div class="auth-glass gs-reveal">
       <div class="auth-header">
-        <h2 class="title" style="font-size: 2rem; margin-bottom: 8px;">Welcome Back</h2>
+        <h2 class="title">Welcome Back</h2>
         <p class="text-light">Sign in to manage your luxury events.</p>
       </div>
 
@@ -232,7 +340,7 @@
           <label>Password</label>
           <div class="input-wrapper">
             <i class="ph ph-lock"></i>
-            <input type="password" id="password" placeholder="â€¢â€¢â€¢â€¢â€¢â€¢â€¢â€¢" required>
+            <input type="password" id="password" placeholder="••••••••" required>
           </div>
           <div class="error-msg" id="passwordError">Password is required.</div>
         </div>
@@ -249,9 +357,10 @@
           <div class="spinner"></div>
         </button>
         
-        <div style="text-align: center; margin: 20px 0; color: #999; font-size: 0.875rem;">OR</div>
+        <div style="text-align: center; margin: 20px 0; color: #999; font-size: 0.875rem; position: relative; z-index: 1;">OR</div>
 
-        <button type="button" class="btn google-btn auth-btn">
+        <!-- Google Button - redirects to 404.html -->
+        <button type="button" class="btn google-btn auth-btn" id="googleBtn">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
             <path d="M22.56 12.25C22.56 11.47 22.49 10.72 22.36 10H12V14.26H17.92C17.67 15.63 16.86 16.79 15.7 17.57V20.34H19.26C21.34 18.42 22.56 15.6 22.56 12.25Z" fill="#4285F4"/>
             <path d="M12 23C14.97 23 17.46 22.02 19.26 20.34L15.7 17.57C14.73 18.22 13.47 18.63 12 18.63C9.16 18.63 6.75 16.71 5.88 14.14H2.21V16.98C4.01 20.56 7.7 23 12 23Z" fill="#34A853"/>
@@ -267,7 +376,7 @@
         Don't have an account? <a href="signup.html" class="text-orange" style="font-weight: 600; text-decoration: none;">Create one</a>
       </div>
       <div style="margin-top: 16px; text-align: center;">
-        <a href="index.html" class="btn btn-outline" style="width: 100%; border: 1px solid var(--border); color: var(--text-dark); text-decoration: none; padding: 12px; display: inline-block; box-sizing: border-box; border-radius: 8px;">
+        <a href="index.html" class="back-home-btn">
           <i class="ph ph-arrow-left"></i> Back to Home
         </a>
       </div>
@@ -284,6 +393,12 @@
     const emailInput = document.getElementById('email');
     const passwordInput = document.getElementById('password');
     const submitBtn = document.getElementById('submitBtn');
+    const googleBtn = document.getElementById('googleBtn');
+
+    // Google Button - redirect to 404.html
+    googleBtn.addEventListener('click', function() {
+      window.location.href = '404.html';
+    });
 
     form.addEventListener('submit', (e) => {
       e.preventDefault();
